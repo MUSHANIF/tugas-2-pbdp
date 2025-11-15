@@ -10,8 +10,29 @@ public class App {
 
     public static void main(String[] args) throws Exception {
         Scanner scanner = new Scanner(System.in);
+        String[] roleInfo = inisiasiRole(scanner);
+        int proses = Integer.parseInt(roleInfo[0]);
 
-        inisialisasiMenu();
+        if (proses != 1) {
+            System.out.println("Akses ditolak. Hanya pelanggan yang dapat melakukan pemesanan.");
+            scanner.close();
+            return;
+        }
+        if (roleInfo[1].equals("admin")) {
+            System.out.println("Anda masuk sebagai admin");
+            FiturAdmin();
+            scanner.close();
+            return;
+        } else {
+            System.out.println("Anda masuk sebagai pelanggan");
+            inisialisasiMenu();
+            prosesPelanggan(scanner);
+            scanner.close();
+        }
+
+    }
+
+    private static void prosesPelanggan(Scanner scanner) {
 
         menampilkanMenu();
 
@@ -22,11 +43,10 @@ public class App {
         int[] rincianBiaya = hitungBiayaTotal();
 
         cetakStruk(rincianBiaya);
-
     }
 
     private static void inisialisasiMenu() {
-        daftarMenu = new Menu[8];
+        daftarMenu = new Menu[100];
         daftarMenu[0] = new Menu("Nasi Goreng", 20000, "Makanan");
         daftarMenu[1] = new Menu("Ayam Bakar", 25000, "Makanan");
         daftarMenu[2] = new Menu("Mie Ayam", 5000, "Makanan");
@@ -39,36 +59,14 @@ public class App {
     }
 
     private static void menampilkanMenu() {
-        System.out.println("===== Daftar Menu =====");
-        if (daftarMenu[0] != null && daftarMenu[0].getKategori().equals("Makanan")) {
-            System.out.println("1. " + daftarMenu[0].getNama() + " - Rp" + daftarMenu[0].getHarga());
+        System.out.println("======== Daftar Menu ========");
+        for (int i = 0; i < daftarMenu.length; i++) {
+            if (daftarMenu[i] != null) {
+                System.out.println((i + 1) + ". " + daftarMenu[i].getNama() + " - Rp" + daftarMenu[i].getHarga()
+                        + " (" + daftarMenu[i].getKategori() + ")");
+            }
         }
-        if (daftarMenu[1] != null && daftarMenu[1].getKategori().equals("Makanan")) {
-            System.out.println("2. " + daftarMenu[1].getNama() + " - Rp" + daftarMenu[1].getHarga());
-        }
-        if (daftarMenu[2] != null && daftarMenu[2].getKategori().equals("Makanan")) {
-            System.out.println("3. " + daftarMenu[2].getNama() + " - Rp" + daftarMenu[2].getHarga());
-        }
-        if (daftarMenu[3] != null && daftarMenu[3].getKategori().equals("Makanan")) {
-            System.out.println("4. " + daftarMenu[3].getNama() + " - Rp" + daftarMenu[3].getHarga());
-        }
-        if (daftarMenu[4] != null && daftarMenu[4].getKategori().equals("Makanan")) {
-            System.out.println("4. " + daftarMenu[4].getNama() + " - Rp" + daftarMenu[4].getHarga());
-        }
-
-        System.out.println("----- Minuman -----");
-        if (daftarMenu[4] != null && daftarMenu[4].getKategori().equals("Minuman")) {
-            System.out.println("1. " + daftarMenu[4].getNama() + " - Rp" + daftarMenu[4].getHarga());
-        }
-        if (daftarMenu[5] != null && daftarMenu[5].getKategori().equals("Minuman")) {
-            System.out.println("2. " + daftarMenu[5].getNama() + " - Rp" + daftarMenu[5].getHarga());
-        }
-        if (daftarMenu[6] != null && daftarMenu[6].getKategori().equals("Minuman")) {
-            System.out.println("3. " + daftarMenu[6].getNama() + " - Rp" + daftarMenu[6].getHarga());
-        }
-        if (daftarMenu[7] != null && daftarMenu[7].getKategori().equals("Minuman")) {
-            System.out.println("4. " + daftarMenu[7].getNama() + " - Rp" + daftarMenu[7].getHarga());
-        }
+        System.out.println("");
 
     }
 
@@ -147,29 +145,10 @@ public class App {
     }
 
     private static Menu CariMenu(String nama) {
-        if (daftarMenu[0] != null && daftarMenu[0].getNama().equalsIgnoreCase(nama)) {
-            return daftarMenu[0];
-        }
-        if (daftarMenu[1] != null && daftarMenu[1].getNama().equalsIgnoreCase(nama)) {
-            return daftarMenu[1];
-        }
-        if (daftarMenu[2] != null && daftarMenu[2].getNama().equalsIgnoreCase(nama)) {
-            return daftarMenu[2];
-        }
-        if (daftarMenu[3] != null && daftarMenu[3].getNama().equalsIgnoreCase(nama)) {
-            return daftarMenu[3];
-        }
-        if (daftarMenu[4] != null && daftarMenu[4].getNama().equalsIgnoreCase(nama)) {
-            return daftarMenu[4];
-        }
-        if (daftarMenu[5] != null && daftarMenu[5].getNama().equalsIgnoreCase(nama)) {
-            return daftarMenu[5];
-        }
-        if (daftarMenu[6] != null && daftarMenu[6].getNama().equalsIgnoreCase(nama)) {
-            return daftarMenu[6];
-        }
-        if (daftarMenu[7] != null && daftarMenu[7].getNama().equalsIgnoreCase(nama)) {
-            return daftarMenu[7];
+        for (int i = 0; i < daftarMenu.length; i++) {
+            if (daftarMenu[i] != null && daftarMenu[i].getNama().equalsIgnoreCase(nama)) {
+                return daftarMenu[i];
+            }
         }
         return null;
     }
@@ -304,6 +283,214 @@ public class App {
         System.out.println("                           Terima kasih atas kunjungan anda!                   ");
         System.out.println("                          Selamat menikmati hidangan anda!                      ");
         System.out.println("===============================================================================");
+
+    }
+
+    private static String[] inisiasiRole(Scanner scanner) {
+        System.out.println(" === Selamat datang di Aplikasi Pemesanan Makanan dan Minuman === ");
+        System.out.println(" Silahkan pilih role Anda: ");
+        System.out.println("1. Pelanggan");
+        System.out.println("2. Admin");
+        System.out.println("Masukan pilihan Anda (1 atau 2): ");
+
+        String pilihan = scanner.nextLine().trim();
+
+        if (pilihan.equals("1")) {
+            System.out.println("Anda memilih role Pelanggan.");
+            return new String[] { "1", "pelanggan" };
+        } else if (pilihan.equals("2")) {
+            System.out.println("Anda memilih role Admin.");
+            int loginStatus = prosesAdmin(scanner);
+            return new String[] { String.valueOf(loginStatus), "admin" };
+        } else {
+            System.out.println("Pilihan tidak valid. Silahkan coba lagi.");
+            return inisiasiRole(scanner);
+        }
+
+    }
+
+    private static int prosesAdmin(Scanner scanner) {
+        String[] akun = akunAdmin(scanner);
+
+        System.out.println("Masukan username: ");
+        String inputUsername = scanner.nextLine().trim();
+        System.out.println("Masukan password: ");
+        String inputPassword = scanner.nextLine().trim();
+
+        if (inputUsername.equals(akun[0]) && inputPassword.equals(akun[1])) {
+            System.out.println("Login berhasil. Selamat datang, Admin!");
+            return 1;
+        } else {
+            System.out.println("Username atau password salah. Silahkan coba lagi.");
+            return 0;
+        }
+
+    }
+
+    private static String[] akunAdmin(Scanner scanner) {
+        String username = "admin";
+        String password = "password";
+
+        return new String[] { username, password };
+    }
+
+    private static void FiturAdmin() {
+        Scanner scanner = new Scanner(System.in);
+        inisialisasiMenu();
+        boolean keluar = false;
+        while (!keluar) {
+            System.out.println("\n==== Fitur Admin ====");
+            System.out.println("1. Tambah Menu");
+            System.out.println("2. Ubah Harga Menu");
+            System.out.println("3. Hapus Menu");
+            System.out.println("4. Lihat Daftar Menu");
+            System.out.println("5. Fitur Pelanggan");
+            System.out.println("6. Logout");
+            System.out.println("Masukan pilihan Anda (1-6): ");
+
+            Integer pilihan = Integer.parseInt(scanner.nextLine().trim());
+
+            switch (pilihan) {
+                case 1:
+                    tambahMenuBaru(scanner);
+                    break;
+
+                case 2:
+                    ubahHargaMenu(scanner);
+                    break;
+
+                case 3:
+                    hapusMenu(scanner);
+                    break;
+
+                case 4:
+                    tampilSemuaMenu();
+                    break;
+
+                case 5:
+                    prosesPelanggan(scanner);
+                    break;
+                case 6:
+                    keluar = true;
+                    System.out.println("Logout berhasil.");
+                    break;
+
+                default:
+                    System.out.println("Pilihan tidak valid. Silahkan coba lagi.");
+                    break;
+            }
+        }
+    }
+
+    private static void tambahMenuBaru(Scanner scanner) {
+        System.out.println("\n==== Tambah Menu Baru ====");
+        System.out.println("Masukan nama menu baru:");
+
+        String nama = scanner.nextLine().trim();
+        System.out.println("Masukan harga menu baru:");
+        String harga = scanner.nextLine().trim();
+
+        System.out.println("Masukan kategori menu baru (Makanan/Minuman):");
+        String kategori = scanner.nextLine().trim();
+
+        System.out.println("\n===== Konfirmasi Penambahan Menu =====");
+        System.out.println("Nama Menu: " + nama);
+        System.out.println("Harga Menu: Rp " + harga);
+        System.out.println("Kategori Menu: " + kategori);
+        System.out.println(daftarMenu.length);
+
+        System.out.println("Apakah Anda yakin ingin menambahkan menu ini? (ya/tidak):");
+        String konfirmasi = scanner.nextLine().trim();
+
+        if (konfirmasi.equalsIgnoreCase("ya")) {
+            for (int i = 0; i < daftarMenu.length; i++) {
+                if (daftarMenu[i] == null) {
+                    daftarMenu[i] = new Menu(nama, Integer.parseInt(harga), kategori);
+                    System.out.println("Menu baru berhasil ditambahkan.");
+                    return;
+                } else {
+                    if (i == daftarMenu.length - 1) {
+                        System.out.println("Gagal menambahkan menu. Kapasitas menu penuh cuman 100 menu saja.");
+                    }
+                }
+            }
+        } else {
+            System.out.println("Penambahan menu dibatalkan.");
+        }
+    }
+
+    private static void ubahHargaMenu(Scanner scanner) {
+        System.out.println("\n==== Ubah Harga Menu ====");
+        tampilSemuaMenu();
+        System.out.println("Masukan nomor menu yang ingin diubah harganya:");
+
+        int nomorMenu = Integer.parseInt(scanner.nextLine().trim()) - 1;
+
+        if (nomorMenu >= 0 && nomorMenu < daftarMenu.length && daftarMenu[nomorMenu] != null) {
+            System.out.println("Menu yang akan dipilih: " + daftarMenu[nomorMenu].getNama());
+            System.out.println("Harga saat ini: Rp " + daftarMenu[nomorMenu].getHarga());
+
+            System.out.println("Masukan harga baru:");
+
+            int hargaBaru = Integer.parseInt(scanner.nextLine().trim());
+
+            System.out.println("\n===== Konfirmasi Perubahan Harga Menu =====");
+            System.out.println("Menu : " + daftarMenu[nomorMenu].getNama());
+            System.out.println("Harga lama: Rp " + daftarMenu[nomorMenu].getHarga());
+            System.out.println("Harga baru: Rp " + hargaBaru);
+            System.out.println("Apakah Anda yakin ingin mengubah harga menu ini? (ya/tidak):");
+
+            String konfirmasi = scanner.nextLine().trim();
+
+            if (konfirmasi.equalsIgnoreCase("ya")) {
+                daftarMenu[nomorMenu] = new Menu(daftarMenu[nomorMenu].getNama(), hargaBaru,
+                        daftarMenu[nomorMenu].getKategori());
+                System.out.println("Harga menu berhasil diubah.");
+            } else {
+                System.out.println("Perubahan harga dibatalkan.");
+            }
+
+        } else {
+            System.out.println("Nomor menu tidak valid.");
+        }
+
+    }
+
+    private static void tampilSemuaMenu() {
+        System.out.println("\n==== Daftar Menu ====");
+        for (int i = 0; i < daftarMenu.length; i++) {
+            if (daftarMenu[i] != null) {
+                System.out.println((i + 1) + ". " + daftarMenu[i].getNama() + " - Rp" + daftarMenu[i].getHarga()
+                        + " (" + daftarMenu[i].getKategori() + ")");
+            }
+        }
+    }
+
+    private static void hapusMenu(Scanner scanner) {
+        System.out.println("\n==== Hapus Menu ====");
+        tampilSemuaMenu();
+        System.out.println("Masukan nomor menu yang ingin dihapus:");
+
+        int nomorMenu = Integer.parseInt(scanner.nextLine().trim()) - 1;
+        if (nomorMenu >= 0 && nomorMenu < daftarMenu.length && daftarMenu[nomorMenu] != null) {
+            System.out.println("Menu yang akan dihapus: " + daftarMenu[nomorMenu].getNama());
+
+            System.out.println("\n===== Konfirmasi Penghapusan Menu =====");
+            System.out.println("Menu : " + daftarMenu[nomorMenu].getNama());
+            System.out.println("Harga: Rp " + daftarMenu[nomorMenu].getHarga());
+            System.out.println("Apakah Anda yakin ingin menghapus harga menu ini? (ya/tidak):");
+
+            String konfirmasi = scanner.nextLine().trim();
+
+            if (konfirmasi.equalsIgnoreCase("ya")) {
+                daftarMenu[nomorMenu] = null;
+                System.out.println("Menu berhasil dihapus.");
+            } else {
+                System.out.println("Penghapusan menu dibatalkan.");
+            }
+        } else {
+            System.out.println("Nomor menu tidak valid.");
+        }
 
     }
 }
